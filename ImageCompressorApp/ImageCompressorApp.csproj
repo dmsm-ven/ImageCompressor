@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
 	<PublishReadyToRun>true</PublishReadyToRun>
+	<RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationIcon>image_converter_icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
