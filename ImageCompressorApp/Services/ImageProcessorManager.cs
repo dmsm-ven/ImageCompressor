@@ -28,7 +28,7 @@ public class ImageProcessorManager
 
     private readonly IImageProcessor processor;
     private readonly ConcurrentBag<string> processedImagesHistory = new();
-    private SemaphoreSlim semaphore;
+    private SemaphoreSlim? semaphore = null;
 
     public ImageProcessorManager(IImageProcessor processor)
     {
@@ -96,7 +96,7 @@ public class ImageProcessorManager
     }
     private async Task ResizeSingleImageAsync(string image, ImageSize size, ResizeModeOptions mode)
     {
-        await semaphore.WaitAsync();
+        await semaphore!.WaitAsync();
 
         try
         {
@@ -114,7 +114,7 @@ public class ImageProcessorManager
     }
     private async Task CompressSingleImageAsync(string image, long quality)
     {
-        await semaphore.WaitAsync();
+        await semaphore!.WaitAsync();
 
         FileInfo fi = new(image);
         int fileSizeInKb = (int)(fi.Length / 1024);
@@ -138,7 +138,7 @@ public class ImageProcessorManager
     }
     private async Task ConvertSingleImageToJpg(string image, bool deleteOriginal)
     {
-        await semaphore.WaitAsync();
+        await semaphore!.WaitAsync();
 
         if (Path.GetExtension(image).ToLower() == ".jpeg")
         {

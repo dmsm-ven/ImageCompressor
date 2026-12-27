@@ -10,7 +10,7 @@ namespace ImageCompressorApp.ViewModels;
 public partial class MainWindowViewModel : ObservableObject
 {
     public static readonly string LOG_FILE_NAME = "log.txt";
-    public static string LOG_FILE_FULL_PATH => Path.Combine(Path.GetDirectoryName(typeof(App).Assembly.Location), LOG_FILE_NAME);
+    public static string LOG_FILE_FULL_PATH => Path.Combine(Path.GetDirectoryName(typeof(App).Assembly.Location) ?? "", LOG_FILE_NAME);
 
     public static readonly int DEFAULT_THREADS_LIMIT = 4;
     //private readonly ImageMultiCompressor compressor;
